@@ -1,0 +1,1 @@
+Create each article as a standalone HTML file in this folder. Use a five-digit filename matching its JSON id, for example 00003.html. Register the article in ../data/posts.json with url set to posts/00003.html.

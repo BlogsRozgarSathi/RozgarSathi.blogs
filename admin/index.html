@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RozgarSathi Blog Admin</title><meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css">
+<style>
+body{background:#f7f7f7}.admin-wrap{width:min(1100px,94%);margin:35px auto}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.admin-panel{background:#fff;border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:20px}.admin-panel h2{font-size:18px;margin:0 0 18px}.toolbar{display:flex;gap:10px;flex-wrap:wrap}.toolbar input{max-width:230px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.form-grid label{font-size:12px;font-weight:700}.form-grid input,.form-grid select,.form-grid textarea{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid var(--border);border-radius:6px}.form-grid textarea{min-height:85px}.wide{grid-column:1/-1}.admin-table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--border);white-space:nowrap}th{background:#f5f5f5}.actions{display:flex;gap:6px}.small-btn{padding:7px 10px;border:1px solid var(--border);background:#fff;border-radius:5px;cursor:pointer;font-size:11px}.status{font-weight:700}.help{font-size:12px;color:var(--muted);line-height:1.7}.admin-message{padding:12px;background:#f3f3f3;border-radius:7px;font-size:12px;margin-top:12px}
+@media(max-width:650px){.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}.admin-top{align-items:flex-start;flex-direction:column}.admin-panel{padding:16px}}
+</style></head><body>
+<header class="navbar"><div class="nav-inner"><a class="logo" href="../index.html">Rozgar<span>Sathi</span> <span style="font-size:12px">ADMIN</span></a><nav class="nav-links"><a href="../index.html">View Public Blog</a></nav><div class="nav-actions"><button class="menu-toggle" aria-label="Toggle menu">☰</button></div></div></header>
+<main class="admin-wrap">
+<div class="admin-top"><div><span class="eyebrow">Content management</span><h1 style="margin:5px 0;font-size:30px">Blog Admin</h1><p class="muted" style="font-size:13px">Find and manage article records using their five-digit code.</p></div><div class="toolbar"><button class="button button-light" id="importBtn">Import JSON</button><button class="button" id="downloadBtn">Download updated JSON</button><input type="file" id="jsonFile" accept=".json,application/json" hidden></div></div>
+<section class="admin-panel"><h2>Find Article by Code</h2><div class="toolbar"><input class="field" id="codeSearch" maxlength="5" placeholder="e.g. 00001"><button class="button" id="findBtn">Find Article</button><button class="button button-light" id="newBtn">Add New Article</button></div><p class="help">Article codes are five digits and should remain unique. Example: 00001, 00002, 00003.</p><div id="message" class="admin-message">Import your current data/posts.json to begin, or use the sample records loaded below.</div></section>
+<section class="admin-panel" id="editorPanel"><h2 id="formHeading">Article Details</h2>
+<form id="articleForm"><div class="form-grid">
+<label>Article Code (5 digits)<input id="id" required maxlength="5" pattern="[0-9]{5}" placeholder="00001"></label>
+<label>Title<input id="title" required></label>
+<label>Slug<input id="slug" required placeholder="professional-resume-guide"></label>
+<label>Category<input id="category" required placeholder="Resume"></label>
+<label class="wide">Excerpt<textarea id="excerpt" required></textarea></label>
+<label>Article HTML URL<input id="url" required placeholder="posts/00001.html"></label>
+<label>Featured Image URL<input id="image" placeholder="assets/images/blog/example.jpg"></label>
+<label>Author<input id="author" value="RozgarSathi Editorial Team"></label>
+<label>Publication Date<input id="date" type="date" required></label>
+<label>Status<select id="status"><option value="draft">Draft</option><option value="published">Published</option></select></label>
+</div><div class="toolbar" style="margin-top:18px"><button class="button" type="submit">Save Article Details</button><button class="button button-light" type="button" id="clearBtn">Clear Form</button><button class="button button-light" type="button" id="deleteBtn">Delete This Record</button></div></form>
+</section>
+<section class="admin-panel"><h2>All Article Records</h2><div class="toolbar" style="margin-bottom:12px"><input class="field" id="tableSearch" placeholder="Search code or title..."></div><div class="admin-table-wrap"><table><thead><tr><th>Code</th><th>Title</th><th>Category</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="admin-panel"><h2>How publishing works</h2><p class="help">This admin edits the article registry in your browser. It does not directly write to GitHub. After editing, click <strong>Download updated JSON</strong>, replace <strong>data/posts.json</strong> in your repository with the downloaded file, and push the changes. The actual article HTML file and image must be created or updated separately in the posts and assets folders. Do not add GitHub passwords or personal access tokens to this page.</p></section>
+</main>
+<script src="../assets/js/site.js"></script>
+<script>
+let posts=[];
+const $=id=>document.getElementById(id);
+const fields=["id","title","slug","category","excerpt","url","image","author","date","status"];
+function msg(t){$("message").textContent=t}
+function cleanUrl(v){return String(v||"").trim()}
+function render(){
+ const q=$("tableSearch").value.toLowerCase();
+ const filtered=posts.filter(p=>(p.id+" "+p.title+" "+p.category).toLowerCase().includes(q));
+ $("rows").innerHTML=filtered.map(p=>`<tr><td>${esc(p.id)}</td><td>${esc(p.title)}</td><td>${esc(p.category)}</td><td>${esc(p.date)}</td><td class="status">${esc(p.status)}</td><td><button class="small-btn" data-edit="${esc(p.id)}">Edit</button></td></tr>`).join("")||'<tr><td colspan="6">No records found.</td></tr>';
+ document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>loadByCode(b.dataset.edit));
+}
+function esc(v=""){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function loadByCode(code){
+ const p=posts.find(x=>x.id===code);
+ if(!p){msg("No article found with code "+code);return}
+ fields.forEach(k=>$(k).value=p[k]??"");
+ $("formHeading").textContent="Edit Article · "+p.id;
+ msg("Loaded article "+p.id+". Make changes and save.");
+}
+function clearForm(){ $("articleForm").reset();$("id").value="";$("formHeading").textContent="Add Article";$("author").value="RozgarSathi Editorial Team"; }
+function nextId(){let n=1;while(posts.some(p=>p.id===String(n).padStart(5,"0")))n++;return String(n).padStart(5,"0")}
+function validRecord(p){return /^\d{5}$/.test(p.id)&&p.title&&p.slug&&p.url&&p.date&&["draft","published"].includes(p.status)}
+function saveRecord(e){
+ e.preventDefault();
+ const p={};fields.forEach(k=>p[k]=$(k).value.trim());
+ if(!validRecord(p)){msg("Please complete required fields and use a unique five-digit code.");return}
+ if(!p.url.startsWith("posts/")||p.url.includes("..")||p.url.includes("://")){msg("Article URL must be a local path inside posts/, for example posts/00001.html.");return}
+ const index=posts.findIndex(x=>x.id===p.id);
+ if(index>=0)posts[index]=p;
+ else posts.push(p);
+ posts.sort((a,b)=>a.id.localeCompare(b.id));
+ render();msg("Saved record "+p.id+" in this browser session. Download JSON to publish the change.");
+}
+$("articleForm").addEventListener("submit",saveRecord);
+$("findBtn").onclick=()=>loadByCode($("codeSearch").value.trim().padStart(5,"0"));
+$("codeSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("findBtn").click()}});
+$("newBtn").onclick=()=>{clearForm();$("id").value=nextId();msg("New record ready. Create its HTML file in posts/ using the same code.");};
+$("clearBtn").onclick=clearForm;
+$("deleteBtn").onclick=()=>{
+ const id=$("id").value.trim();if(!id)return;
+ if(!confirm("Delete article record "+id+"? This does not delete its HTML file."))return;
+ posts=posts.filter(p=>p.id!==id);render();clearForm();msg("Record deleted from browser session. Download JSON to publish the change.");
+};
+$("tableSearch").oninput=render;
+$("downloadBtn").onclick=()=>{
+ const blob=new Blob([JSON.stringify(posts,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="posts.json";a.click();URL.revokeObjectURL(a.href);
+ msg("JSON downloaded. Replace data/posts.json in your repository and push to GitHub.");
+};
+$("importBtn").onclick=()=>$("jsonFile").click();
+$("jsonFile").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed))throw Error("JSON must be an array");
+ if(parsed.some(p=>!validRecord(p)))throw Error("One or more records have missing fields or invalid five-digit codes.");
+ posts=parsed;render();msg("Imported "+posts.length+" records.");}catch(err){msg("Import failed: "+err.message)}
+ e.target.value="";
+};
+function loadStarter(){
+ fetch("../data/posts.json").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{if(Array.isArray(data)){posts=data;render();msg("Loaded "+posts.length+" records from data/posts.json. Changes remain local until JSON is downloaded and committed.");}}).catch(()=>{posts=[];render();msg("Could not auto-load JSON. Use Import JSON to select data/posts.json.");});
+}
+loadStarter();
+</script></body></html>

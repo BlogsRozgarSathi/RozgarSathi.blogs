@@ -1,0 +1,167 @@
+[
+  {
+    "id": "00001",
+    "title": "How to Create a Professional Resume",
+    "slug": "how-to-create-a-professional-resume",
+    "url": "posts/00001.html",
+    "category": "Resume",
+    "excerpt": "A practical guide to structuring your resume, presenting your skills and making your application easier to review.",
+    "image": "assets/images/default/article-placeholder.svg",
+    "author": "RozgarSathi Editorial Team",
+    "date": "2026-12-27",
+    "status": "published"
+  },
+  {
+    "id": "00002",
+    "title": "How to Find Your First Job as a Fresher in India: A Complete Guide for 2027",
+    "slug": "how-to-find-first-job-as-a-fresher-in-india",
+    "description": "A practical guide for freshers in India covering job searches, resumes, skills, interviews, internships and finding your first professional opportunity.",
+    "category": "Jobs & Career",
+    "author": "RozgarSathi Team",
+    "date": "2026-12-27",
+    "image": "assets/images/blog/first-job-fresher-guide.jpg",
+    "url": "posts/00002.html",
+    "status": "published",
+    "featured": false,
+    "readTime": "7 min read"
+  },
+  {
+    "id": "00003",
+    "title": "How to Create an ATS-Friendly Resume in 2027",
+    "slug": "how-to-create-an-ats-friendly-resume",
+    "description": "Learn how to create an ATS-friendly resume in 2027 with practical formatting, keyword and resume-writing tips.",
+    "category": "Career Advice",
+    "author": "RozgarSathi Team",
+    "date": "2026-12-27",
+    "image": "assets/images/blog/ats-resume-guide.jpg",
+    "url": "posts/00003.html",
+    "status": "published",
+    "featured": true,
+    "readTime": "5 min read"
+  },
+  {
+    "id": "00004",
+    "title": "10 Common Resume Mistakes Freshers Should Avoid in 2027",
+    "slug": "common-resume-mistakes-freshers",
+    "description": "Discover 10 common resume mistakes freshers should avoid in 2027. Learn how to improve your resume and make a stronger first impression on recruiters.",
+    "category": "Career Advice",
+    "author": "RozgarSathi Team",
+    "date": "2026-12-27",
+    "image": "assets/images/blog/resume-mistakes-freshers.jpg",
+    "url": "posts/00004.html",
+    "status": "published",
+    "featured": false,
+    "readTime": "6 min read"
+  },
+
+{
+  "id": "00005",
+  "title": "15 Most Common Interview Questions and Answers for Freshers in 2027",
+  "slug": "common-interview-questions-answers-freshers",
+  "description": "Prepare for your first job interview with 15 common interview questions and sample answers for freshers. Learn how to answer confidently and professionally.",
+  "category": "Interview Preparation",
+  "author": "RozgarSathi Team",
+  "date": "2026-12-27",
+  "image": "assets/images/blog/interview-questions-freshers.jpg",
+  "url": "posts/00005.html",
+  "status": "published",
+  "featured": false,
+  "readTime": "8 min read"
+},
+
+{
+  "id": "00006",
+  "title": "15 Best Skills to Learn in 2027 to Get a Job in India",
+  "slug": "best-skills-to-learn-in-2027-to-get-a-job-in-india",
+  "description": "Discover 15 valuable skills to learn in 2027 to improve your job opportunities in India, including Excel, data analytics, AI, digital marketing and communication.",
+  "category": "Skills & Career Development",
+  "author": "RozgarSathi Team",
+  "date": "2026-12-27",
+  "image": "assets/images/blog/best-skills-to-learn-2027.jpg",
+  "url": "posts/00006.html",
+  "status": "published",
+  "featured": false,
+  "readTime": "8 min read"
+},
+
+
+{
+  "id": "00007",
+  "title": "Work From Home Jobs for Freshers in India: Opportunities, Skills and How to Apply in 2027",
+  "slug": "work-from-home-jobs-for-freshers-in-india",
+  "description": "Explore work from home jobs for freshers in India, including customer support, data entry, digital marketing, virtual assistance and remote career opportunities.",
+  "category": "Jobs & Career",
+  "author": "RozgarSathi Team",
+  "date": "2026-12-27",
+  "image": "assets/images/blog/work-from-home-jobs-freshers.jpg",
+  "url": "posts/00007.html",
+  "status": "published",
+  "featured": false,
+  "readTime": "8 min read"
+},
+
+{
+  "id": "00008",
+  "title": "Top 10 Job Portals in India for Freshers to Find Jobs in 2027",
+  "slug": "top-job-portals-india-freshers",
+  "description": "Explore 10 useful job portals in India for freshers in 2027. Compare Naukri, LinkedIn, Indeed, Internshala, NCS and more to find entry-level jobs.",
+  "category": "Jobs & Career",
+  "author": "RozgarSathi Team",
+  "date": "2026-12-27",
+  "readTime": "8 min read",
+  "cover": "assets/images/blog/top-job-portals-india-freshers.jpg",
+  "url": "posts/00008.html",
+  "status": "published",
+  "featured": false
+},
+
+{
+  "id": "00009",
+  "title": "How to Write a Professional Email When Applying for a Job",
+  "slug": "professional-job-application-email",
+  "description": "Learn how to write a professional job application email with examples and templates for freshers. Explore subject lines, resume attachments and follow-up emails.",
+  "category": "Career Advice",
+  "author": "RozgarSathi Team",
+  "date": "2026-12-27",
+  "readTime": "7 min read",
+  "cover": "assets/images/blog/professional-job-application-email.jpg",
+  "url": "posts/00009.html",
+  "status": "published",
+  "featured": false
+},
+
+
+{
+  "id": "00010",
+  "title": "How to Prepare for Your First Job Interview: A Complete Guide for Freshers in India",
+  "slug": "first-job-interview-preparation",
+  "description": "Preparing for your first job interview? Learn how to research companies, answer common interview questions, improve communication and make a strong first impression.",
+  "category": "Interview Preparation",
+  "author": "RozgarSathi Team",
+  "date": "2026-12-27",
+  "readTime": "8 min read",
+  "cover": "assets/images/blog/first-job-interview-preparation.jpg",
+  "url": "posts/00010.html",
+  "status": "published",
+  "featured": false
+},
+
+{
+  "id": "00011",
+  "title": "How to Build a Resume With No Work Experience: A Complete Guide for Freshers",
+  "slug": "resume-with-no-work-experience",
+  "description": "Learn how to create a professional resume with no work experience. Discover the best resume format, skills, projects, education and examples for freshers in India.",
+  "category": "Resume & Career",
+  "author": "RozgarSathi Team",
+  "date": "2026-12-27",
+  "readTime": "8 min read",
+  "cover": "assets/images/blog/resume-with-no-work-experience.jpg",
+  "url": "posts/00011.html",
+  "status": "published",
+  "featured": false
+}
+
+
+
+
+]
